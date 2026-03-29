@@ -1,0 +1,12 @@
+# Plan de Mejoras y Requisitos para tu Plataforma
+
+A continuación detallo todo lo que necesitas implementar o corregir para lograr que las 5 funcionalidades que mencionaste operen correctamente. 
+
+## 5. Método de Retiro de Dinero (Withdrawals)
+Para que los usuarios puedan sacar dinero real de tu aplicación:
+- **Nuevo Modelo y Endpoint:** Necesitas una tabla/entidad `WithdrawalRequest` para registrar cuándo alguien pide retirar fondos. Agregar un endpoint en Spring (e.g., `POST /api/withdrawals`).
+- **Vista de Retiros:** Una sección en tu frontend donde el usuario pone cuánto retirar y en qué plataforma (Número de cuenta bancaria o correo de PayPal).
+- **Proceso Interno:** Al solicitar el retiro, tu aplicación debe congelar o restar ese saldo de la billetera digital y dejar el estado de la petición como "Pendiente". 
+- **Integración o Proceso Manual:** Para pagarlo, puedes hacerlo tú manualmente y marcarlo como "Completado", o bien usar APIs automatizadas empresariales como **PayPal Payouts** (que le depositan automáticamente al correo que el usuario haya indicado).
+
+Si deseas podemos ir atacando y resolviendo cada uno de estos 5 puntos, uno por uno. ¡Dime por cuál quieres empezar!

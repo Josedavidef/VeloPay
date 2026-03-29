@@ -1,0 +1,301 @@
+/* Google OAuth Button — Neon */
+.btn-google {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    background: rgba(255, 255, 255, 0.95);
+    color: #333;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 0.7rem 1.2rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+}
+
+.btn-google:hover {
+    background: #ffffff;
+    box-shadow: 0 2px 15px rgba(255, 255, 255, 0.1);
+    transform: translateY(-1px);
+}
+
+.btn-google svg {
+    flex-shrink: 0;
+}
+
+/* Auth Divider — Neon */
+.auth-divider {
+    margin: 1.5rem 0;
+    text-align: center;
+    position: relative;
+}
+
+.auth-divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: rgba(0, 240, 255, 0.1);
+}
+
+.auth-divider span {
+    position: relative;
+    padding: 0 1rem;
+    background: #0a0a1a;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+/* Profile Photo Styles — Neon */
+.profile-photo-container {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 2rem;
+    border-radius: 50%;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid rgba(0, 240, 255, 0.3);
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.15);
+}
+
+.profile-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.profile-photo-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #00f0ff, #ff00e5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3rem;
+    box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.2);
+}
+
+.profile-photo-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 5, 16, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    font-size: 0.9rem;
+    color: var(--primary-color);
+    text-align: center;
+    padding: 1rem;
+}
+
+.profile-photo-container:hover .profile-photo-overlay {
+    opacity: 1;
+}
+
+/* Profile Photo Wrapper */
+.profile-photo-wrapper {
+    position: relative;
+    display: inline-block;
+    margin: 0 auto 2rem;
+}
+
+/* Photo Modal (Full Screen) — Neon */
+.photo-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 5, 16, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.photo-modal:not(.hidden) {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.photo-modal-content {
+    background: rgba(10, 10, 30, 0.95);
+    border: 1px solid rgba(0, 240, 255, 0.2);
+    box-shadow: 0 0 40px rgba(0, 240, 255, 0.1), 0 25px 50px rgba(0, 0, 0, 0.5);
+    border-radius: 22px;
+    padding: 2.5rem;
+    width: 90%;
+    max-width: 420px;
+    position: relative;
+    transform: scale(0.95) translateY(10px);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    text-align: center;
+}
+
+.photo-modal:not(.hidden) .photo-modal-content {
+    transform: scale(1) translateY(0);
+}
+
+.photo-modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: transparent;
+    border: none;
+    color: var(--primary-color);
+    font-size: 1.5rem;
+    cursor: pointer;
+    line-height: 1;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+}
+
+.photo-modal-close:hover {
+    background: rgba(0, 240, 255, 0.1);
+    color: #ffffff;
+    box-shadow: var(--glow-cyan);
+}
+
+.photo-modal h2 {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    color: white;
+}
+
+.photo-modal-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.photo-action-btn {
+    background: rgba(0, 240, 255, 0.04);
+    border: 1px solid rgba(0, 240, 255, 0.15);
+    border-radius: 16px;
+    padding: 1.5rem 1rem;
+    color: var(--text-color);
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.photo-action-btn:hover {
+    background: rgba(0, 240, 255, 0.08);
+    transform: translateY(-2px);
+    border-color: var(--primary-color);
+    box-shadow: var(--glow-cyan);
+}
+
+.photo-action-btn.delete {
+    color: #ff6680;
+    border-color: rgba(255, 0, 70, 0.3);
+    background: rgba(255, 0, 70, 0.05);
+}
+
+.photo-action-btn.delete:hover {
+    background: rgba(255, 0, 70, 0.1);
+    box-shadow: 0 0 15px rgba(255, 0, 70, 0.2);
+}
+
+.photo-action-icon {
+    font-size: 1.5rem;
+}
+
+.photo-modal-dropzone {
+    border: 2px dashed rgba(0, 240, 255, 0.2);
+    border-radius: 16px;
+    padding: 2rem;
+    color: var(--text-secondary);
+    transition: all 0.3s ease;
+}
+
+.photo-modal-dropzone.drag-over {
+    border-color: var(--primary-color);
+    background: rgba(0, 240, 255, 0.05);
+    color: var(--primary-color);
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.1);
+}
+
+.dropzone-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.dropzone-inner p {
+    font-size: 0.9rem;
+}
+
+/* Drag & Drop Zone — Neon */
+.photo-dropzone {
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+    border: 2px dashed rgba(0, 240, 255, 0.3);
+    border-radius: 20px;
+    padding: 3rem 2rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    background: rgba(0, 240, 255, 0.02);
+    animation: dropzoneIn 0.3s ease;
+}
+
+@keyframes dropzoneIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.photo-dropzone.drag-over {
+    border-color: var(--primary-color);
+    background: rgba(0, 240, 255, 0.05);
+    transform: scale(1.02);
+    box-shadow: 0 0 30px rgba(0, 240, 255, 0.15);
+}
+
+.photo-dropzone-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-secondary);
+}
+
+.photo-dropzone-content svg {
+    stroke: var(--primary-color);
+    opacity: 0.6;
+    margin-bottom: 0.5rem;
+}
+
+.photo-dropzone-content p {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.photo-dropzone-content small {
+    font-size: 0.85rem;
+    opacity: 0.6;
+}
+
+/* Utility */
+.hidden {
+    display: none !important;
+}

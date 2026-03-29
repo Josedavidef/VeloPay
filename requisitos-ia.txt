@@ -1,0 +1,52 @@
+============================================================
+REQUISITOS PARA ARREGLAR LA INTELIGENCIA ARTIFICIAL (CHATBOT)
+VeloPay - Asistente Virtual IA
+============================================================
+
+ESTADO ACTUAL:
+--------------
+El chatbot de IA en el dashboard tiene la interfaz visual lista (botón flotante,
+área de mensajes, campo de entrada) pero NO tiene ninguna lógica funcional.
+Falta TODO el backend y la conexión con un servicio de IA.
+
+LO QUE FALTA:
+--------------
+
+1. API KEY DE UN SERVICIO DE IA
+   Necesito que me proporciones una API Key de alguno de estos servicios:
+
+   Opción A) Google Gemini (Recomendado - tiene plan gratuito)
+   - Ve a: https://aistudio.google.com/apikey
+   - Crea una API Key gratuita
+   - Pásame la key
+
+   Opción B) OpenAI (ChatGPT)
+   - Ve a: https://platform.openai.com/api-keys
+   - Crea una API Key (requiere plan de pago)
+   - Pásame la key
+
+   Opción C) Otro servicio de IA que prefieras
+   - Dime cuál y te lo integro
+
+2. DECISIÓN DE ARQUITECTURA
+   ¿Quieres que el chatbot:
+   a) Llame al servicio de IA directamente desde el frontend (JavaScript)?
+      - Más simple, pero la API key queda expuesta en el navegador
+   b) Llame al servicio de IA a través del backend (Spring Boot)?
+      - Más seguro, la API key queda protegida en el servidor
+      - Recomendado para producción
+
+3. LO QUE VOY A IMPLEMENTAR (una vez tenga la API Key):
+   - Backend: Nuevo controller + service para manejar mensajes del chatbot
+   - Frontend: Event listeners para el botón de enviar y el campo de texto
+   - Conexión con la API de IA (Gemini/OpenAI) para generar respuestas
+   - Prompt del sistema: El bot sabrá que es el asistente de VeloPay
+     y podrá responder dudas sobre la billetera digital
+   - Historial de mensajes dentro de la sesión
+   - Indicador de "escribiendo..." mientras espera respuesta
+
+RESUMEN:
+--------
+➜ Dame una API Key de Gemini o OpenAI
+➜ Dime si prefieres la llamada desde frontend o backend
+➜ Con eso, lo implemento completo

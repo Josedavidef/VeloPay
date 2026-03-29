@@ -1,0 +1,1272 @@
+﻿/* ================================================
+   CARICATURE DESIGN SYSTEM — VeloPay
+   Inspired by Duolingo-style cartoon UI:
+   Thick borders, bubbly shapes, bouncy interactions,
+   strong depth, modern illustration feel
+   ================================================ */
+
+/* ================================================
+   GLOBAL CARICATURE OVERRIDES
+   ================================================ */
+*,
+*::before,
+*::after {
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Body — subtle depth layers */
+body {
+    background-image:
+        radial-gradient(ellipse at 20% 50%, rgba(109, 40, 217, 0.07) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(59, 130, 246, 0.05) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 80%, rgba(168, 85, 247, 0.06) 0%, transparent 40%);
+}
+
+/* ================================================
+   HEADER — Cartoon thick bottom border
+   ================================================ */
+.header,
+.dashboard-header {
+    border-bottom: 3px solid rgba(168, 85, 247, 0.2) !important;
+    background: rgba(10, 10, 14, 0.95) !important;
+    backdrop-filter: blur(20px) saturate(1.3) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(1.3) !important;
+    box-shadow:
+        0 4px 0 rgba(0, 0, 0, 0.25),
+        0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.logo-icon {
+    border-radius: 12px !important;
+    box-shadow:
+        0 3px 0 rgba(80, 20, 180, 0.5),
+        0 5px 15px rgba(109, 40, 217, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ================================================
+   BUTTONS — Bubbly, thick bottom shadow (Duolingo style)
+   ================================================ */
+.btn {
+    border-radius: 16px !important;
+    letter-spacing: 0.3px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+    position: relative;
+    font-weight: 600 !important;
+}
+
+.btn-primary {
+    border-radius: 16px !important;
+    border: 2px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow:
+        0 4px 0 rgba(80, 15, 160, 0.7),
+        0 6px 20px rgba(109, 40, 217, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px) !important;
+    box-shadow:
+        0 6px 0 rgba(80, 15, 160, 0.7),
+        0 10px 30px rgba(109, 40, 217, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+}
+
+.btn-primary:active {
+    transform: translateY(2px) !important;
+    box-shadow:
+        0 1px 0 rgba(80, 15, 160, 0.7),
+        0 2px 8px rgba(109, 40, 217, 0.2),
+        inset 0 2px 4px rgba(0, 0, 0, 0.15) !important;
+}
+
+.btn-secondary {
+    border-radius: 16px !important;
+    border: 2.5px solid rgba(255, 255, 255, 0.12) !important;
+    box-shadow:
+        0 3px 0 rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+
+.btn-secondary:hover {
+    transform: translateY(-2px) !important;
+    box-shadow:
+        0 5px 0 rgba(0, 0, 0, 0.2),
+        0 8px 20px rgba(0, 0, 0, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+    border-color: rgba(168, 85, 247, 0.3) !important;
+}
+
+.btn-secondary:active {
+    transform: translateY(1px) !important;
+    box-shadow:
+        0 1px 0 rgba(0, 0, 0, 0.2) !important;
+}
+
+.btn-outline {
+    border-radius: 16px !important;
+    border: 2.5px solid rgba(255, 255, 255, 0.15) !important;
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.15) !important;
+}
+
+.btn-outline:hover {
+    border-color: rgba(168, 85, 247, 0.35) !important;
+    box-shadow:
+        0 5px 0 rgba(0, 0, 0, 0.15),
+        0 0 20px rgba(168, 85, 247, 0.08) !important;
+    transform: translateY(-2px) !important;
+}
+
+.btn-outline:active {
+    transform: translateY(1px) !important;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.15) !important;
+}
+
+.btn-google {
+    border-radius: 16px !important;
+    border: 2.5px solid rgba(0, 0, 0, 0.1) !important;
+    box-shadow:
+        0 3px 0 rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+}
+
+.btn-google:hover {
+    transform: translateY(-2px) !important;
+    box-shadow:
+        0 5px 0 rgba(0, 0, 0, 0.08),
+        0 8px 20px rgba(0, 0, 0, 0.1) !important;
+}
+
+.btn-google:active {
+    transform: translateY(1px) !important;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08) !important;
+}
+
+.btn-large {
+    border-radius: 18px !important;
+    padding: 1rem 2.2rem !important;
+    font-size: 1.05rem !important;
+}
+
+/* ================================================
+   HERO SECTION — Cartoon depth
+   ================================================ */
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 70% 30%, rgba(109, 40, 217, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 30% 70%, rgba(59, 130, 246, 0.07) 0%, transparent 40%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.badge {
+    border-radius: 50px !important;
+    border: 2.5px solid rgba(168, 85, 247, 0.25) !important;
+    box-shadow:
+        0 2px 0 rgba(0, 0, 0, 0.15),
+        0 4px 12px rgba(168, 85, 247, 0.1);
+    backdrop-filter: blur(8px);
+}
+
+h1 {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.gradient-text {
+    filter: drop-shadow(0 2px 4px rgba(168, 85, 247, 0.25));
+}
+
+/* ================================================
+   CARD VISUAL (Hero) — Thick cartoon 3D card
+   ================================================ */
+.card-visual {
+    border-radius: 28px !important;
+    border: 3px solid rgba(255, 255, 255, 0.12) !important;
+    box-shadow:
+        0 6px 0 rgba(0, 0, 0, 0.3),
+        0 12px 40px rgba(0, 0, 0, 0.4),
+        0 0 30px rgba(109, 40, 217, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+    background: rgba(255, 255, 255, 0.07) !important;
+    backdrop-filter: blur(12px) !important;
+}
+
+.card-visual:hover {
+    transform: translateY(-4px) !important;
+    box-shadow:
+        0 10px 0 rgba(0, 0, 0, 0.3),
+        0 18px 56px rgba(0, 0, 0, 0.5),
+        0 0 40px rgba(109, 40, 217, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+}
+
+.card-chip {
+    border-radius: 8px !important;
+    box-shadow:
+        0 2px 0 rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+}
+
+/* ================================================
+   FLOATING ORBS — Soft cartoon glow
+   ================================================ */
+.orb {
+    filter: blur(90px) !important;
+    opacity: 0.4 !important;
+}
+
+.orb-1 {
+    animation: cartoonFloat 7s ease-in-out infinite !important;
+}
+
+.orb-2 {
+    animation: cartoonFloat 9s ease-in-out infinite reverse !important;
+}
+
+@keyframes cartoonFloat {
+
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    25% {
+        transform: translate(-15px, 15px) scale(1.05);
+    }
+
+    50% {
+        transform: translate(-20px, 25px) scale(1);
+    }
+
+    75% {
+        transform: translate(-5px, 10px) scale(0.97);
+    }
+}
+
+/* ================================================
+   MODALS — Cartoon glassmorphism with thick border
+   ================================================ */
+.modal-overlay {
+    background: rgba(0, 0, 0, 0.6) !important;
+    backdrop-filter: blur(12px) saturate(1.1) !important;
+}
+
+.modal-container {
+    border-radius: 28px !important;
+    border: 3px solid rgba(255, 255, 255, 0.1) !important;
+    background: rgba(18, 18, 22, 0.96) !important;
+    backdrop-filter: blur(24px) !important;
+    box-shadow:
+        0 6px 0 rgba(0, 0, 0, 0.3),
+        0 24px 80px rgba(0, 0, 0, 0.5),
+        0 0 60px rgba(109, 40, 217, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+    transform: scale(0.92) translateY(15px);
+}
+
+.modal-overlay.active .modal-container {
+    transform: scale(1) translateY(0) !important;
+}
+
+.close-btn {
+    border-radius: 50% !important;
+    width: 38px !important;
+    height: 38px !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 2.5px solid rgba(255, 255, 255, 0.12) !important;
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.15);
+    font-size: 1.3rem !important;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.close-btn:hover {
+    background: rgba(239, 68, 68, 0.15) !important;
+    border-color: rgba(239, 68, 68, 0.4) !important;
+    color: #fca5a5 !important;
+    transform: rotate(90deg) scale(1.1) !important;
+    box-shadow: 0 3px 0 rgba(239, 68, 68, 0.15);
+}
+
+/* ================================================
+   AUTH FORMS — Bubbly rounded inputs
+   ================================================ */
+.auth-form h2 {
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+.input-group input,
+.form-group input,
+.form-group select {
+    border-radius: 14px !important;
+    border: 2.5px solid rgba(255, 255, 255, 0.1) !important;
+    background: rgba(255, 255, 255, 0.04) !important;
+    padding: 0.9rem 1.1rem !important;
+    box-shadow:
+        inset 0 3px 6px rgba(0, 0, 0, 0.15),
+        0 1px 0 rgba(255, 255, 255, 0.03);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.input-group input:focus,
+.form-group input:focus,
+.form-group select:focus {
+    border-color: rgba(168, 85, 247, 0.6) !important;
+    box-shadow:
+        0 0 0 4px rgba(168, 85, 247, 0.12),
+        inset 0 2px 4px rgba(0, 0, 0, 0.1),
+        0 0 24px rgba(168, 85, 247, 0.06) !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+}
+
+.input-group input:hover,
+.form-group input:hover,
+.form-group select:hover {
+    border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+.input-group select,
+.form-group select,
+select#regDocumentType {
+    border-radius: 14px !important;
+    border: 2.5px solid rgba(255, 255, 255, 0.1) !important;
+    background: rgba(255, 255, 255, 0.04) !important;
+    box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.15);
+}
+
+.auth-divider span {
+    background: rgba(18, 18, 22, 0.96) !important;
+    border-radius: 20px;
+    padding: 0 1rem !important;
+}
+
+/* ================================================
+   STAT CARDS — Cartoon elevated with thick border
+   ================================================ */
+.stat-card {
+    border-radius: 22px !important;
+    border: 2.5px solid rgba(255, 255, 255, 0.08) !important;
+    background: rgba(255, 255, 255, 0.04) !important;
+    backdrop-filter: blur(8px);
+    box-shadow:
+        0 4px 0 rgba(0, 0, 0, 0.2),
+        0 8px 24px rgba(0, 0, 0, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+    padding: 1.6rem !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    border-radius: 22px 22px 0 0;
+    opacity: 0.7;
+}
+
+.stat-card:nth-child(1)::before {
+    background: linear-gradient(90deg, #22c55e, #4ade80);
+}
+
+.stat-card:nth-child(2)::before {
+    background: linear-gradient(90deg, #ef4444, #f87171);
+}
+
+.stat-card:nth-child(3)::before {
+    background: linear-gradient(90deg, #f59e0b, #facc15);
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow:
+        0 8px 0 rgba(0, 0, 0, 0.2),
+        0 14px 36px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+}
+
+.stat-card:active {
+    transform: translateY(0px);
+    box-shadow:
+        0 2px 0 rgba(0, 0, 0, 0.2),
+        0 4px 12px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* ================================================
+   BALANCE CARD — Cartoon hero card with shine
+   ================================================ */
+.balance-card-container {
+    border-radius: 28px !important;
+    border: 3px solid rgba(255, 255, 255, 0.1);
+    box-shadow:
+        0 6px 0 rgba(80, 15, 160, 0.5),
+        0 12px 40px rgba(109, 40, 217, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.balance-card-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, transparent 40%),
+        radial-gradient(ellipse at 80% 20%, rgba(255, 255, 255, 0.07), transparent 60%);
+    pointer-events: none;
+    border-radius: 28px;
+}
+
+.balance-card-container:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 9px 0 rgba(80, 15, 160, 0.5),
+        0 18px 50px rgba(109, 40, 217, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+}
+
+.balance-display {
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* Subtle shine sweep */
+.balance-card-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    animation: subtleShine 6s ease-in-out infinite;
+    pointer-events: none;
+    border-radius: 28px;
+}
+
+@keyframes subtleShine {
+    0% {
+        opacity: 0;
+        left: -100%;
+    }
+
+    50% {
+        opacity: 0.3;
+    }
+
+    100% {
+        opacity: 0;
+        left: 150%;
+    }
+}
+
+/* ================================================
+   QUICK ACTIONS — Cartoon bouncy icon buttons
+   ================================================ */
+.action-btn-circle {
+    border-radius: 20px !important;
+    border: 2.5px solid rgba(255, 255, 255, 0.08) !important;
+    background: rgba(255, 255, 255, 0.04) !important;
+    box-shadow:
+        0 3px 0 rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.action-btn-circle:hover {
+    transform: translateY(-4px) scale(1.04) !important;
+    box-shadow:
+        0 7px 0 rgba(0, 0, 0, 0.2),
+        0 10px 28px rgba(168, 85, 247, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+    border-color: rgba(168, 85, 247, 0.3) !important;
+    background: rgba(168, 85, 247, 0.06) !important;
+}
+
+.action-btn-circle:active {
+    transform: translateY(1px) scale(0.98) !important;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2) !important;
+}
+
+/* ================================================
+   CHART CONTAINER — Cartoon framed
+   ================================================ */
+.chart-container {
+    border-radius: 24px !important;
+    border: 2.5px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow:
+        0 4px 0 rgba(0, 0, 0, 0.15),
+        0 8px 24px rgba(0, 0, 0, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+    background: rgba(255, 255, 255, 0.03) !important;
+}
+
+/* ================================================
+   TRANSACTIONS — Cartoon list section
+   ================================================ */
+.transactions-section {
+    border-radius: 24px !important;
+    border: 2.5px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow:
+        0 4px 0 rgba(0, 0, 0, 0.15),
+        0 8px 24px rgba(0, 0, 0, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+    background: rgba(255, 255, 255, 0.03) !important;
+}
+
+.transaction-item {
+    border-radius: 14px !important;
+    padding: 0.85rem 1rem !important;
+    border: 2px solid transparent !important;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.transaction-item:hover {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border-color: rgba(255, 255, 255, 0.06) !important;
+    transform: translateX(6px);
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.1);
+}
+
+/* ================================================
+   MY CARDS — Cartoon bank cards (thick border + 3D)
+   ================================================ */
+.stacked-card {
+    border-radius: 24px !important;
+    border: 3px solid rgba(255, 255, 255, 0.12) !important;
+    box-shadow:
+        0 5px 0 rgba(0, 0, 0, 0.25),
+        0 10px 32px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.stacked-card::after {
+    content: '';
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 50px;
+    height: 50px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.12) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.stacked-card:hover {
+    transform: translateY(-6px) !important;
+    box-shadow:
+        0 11px 0 rgba(0, 0, 0, 0.25),
+        0 18px 44px rgba(0, 0, 0, 0.35),
+        0 0 30px rgba(168, 85, 247, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+}
+
+.stacked-card.active {
+    transform: translateY(-10px) scale(1.02) !important;
+    box-shadow:
+        0 14px 0 rgba(80, 15, 160, 0.4),
+        0 20px 56px rgba(109, 40, 217, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+    border-color: rgba(168, 85, 247, 0.4) !important;
+}
+
+.stacked-card .card-chip {
+    border-radius: 10px !important;
+    box-shadow:
+        0 2px 0 rgba(0, 0, 0, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+}
+
+/* ================================================
+   3D CARD (Add Card Modal)
+   ================================================ */
+.credit-card-visual {
+    border-radius: 24px !important;
+    box-shadow:
+        0 6px 0 rgba(0, 0, 0, 0.3),
+        0 20px 60px rgba(0, 0, 0, 0.4) !important;
+}
+
+.card-face {
+    border-radius: 24px !important;
+}
+
+.card-face.front {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.card-face.front::before {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0%, transparent 40%) !important;
+    border-radius: 24px;
+}
+
+/* ================================================
+   DEPOSIT OPTIONS — Cartoon option cards
+   ================================================ */
+.deposit-option-card {
+    border-radius: 22px !important;
+    border: 2.5px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow:
+        0 4px 0 rgba(0, 0, 0, 0.15),
+        0 6px 16px rgba(0, 0, 0, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+    background: rgba(255, 255, 255, 0.04) !important;
+    padding: 1.8rem 1.2rem !important;
+}
+
+.deposit-option-card:hover {
+    transform: translateY(-5px) scale(1.02) !important;
+    box-shadow:
+        0 9px 0 rgba(0, 0, 0, 0.15),
+        0 14px 32px rgba(168, 85, 247, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+    border-color: rgba(168, 85, 247, 0.35) !important;
+}
+
+.deposit-option-card:active {
+    transform: translateY(0px) scale(0.98) !important;
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.15) !important;
+}
+
+.deposit-option-icon {
+    font-size: 2.2rem !important;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+/* Saved card items */
+.saved-card-item {
+    border-radius: 18px !important;
+    border: 2.5px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.12);
+    padding: 1.1rem !important;
+}
+
+.saved-card-item:hover {
+    transform: translateX(6px);
+    border-color: rgba(168, 85, 247, 0.25) !important;
+    box-shadow:
+        0 3px 0 rgba(0, 0, 0, 0.12),
+        0 6px 16px rgba(168, 85, 247, 0.08);
+}
+
+.saved-card-mini-visual {
+    border-radius: 10px !important;
+    box-shadow:
+        0 2px 0 rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* ================================================
+   PROFILE PAGE — Cartoon profile card
+   ================================================ */
+.profile-card {
+    border-radius: 28px !important;
+    border: 3px solid rgba(255, 255, 255, 0.08) !important;
+    background: rgba(255, 255, 255, 0.04) !important;
+    backdrop-filter: blur(12px) !important;
+    box-shadow:
+        0 5px 0 rgba(0, 0, 0, 0.2),
+        0 10px 36px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+
+.profile-photo-container {
+    border: 4px solid rgba(168, 85, 247, 0.3) !important;
+    box-shadow:
+        0 4px 0 rgba(80, 15, 160, 0.3),
+        0 8px 28px rgba(109, 40, 217, 0.2);
+    border-radius: 50% !important;
+}
+
+.profile-photo-placeholder {
+    box-shadow:
+        0 6px 0 rgba(80, 15, 160, 0.2),
+        inset 0 2px 0 rgba(255, 255, 255, 0.1) !important;
+}
+
+.profile-photo-overlay {
+    border-radius: 50% !important;
+    background: rgba(0, 0, 0, 0.65) !important;
+    backdrop-filter: blur(4px);
+    font-weight: 600;
+}
+
+/* ================================================
+   PROFILE DROPDOWN — Cartoon dropdown
+   ================================================ */
+.profile-dropdown {
+    border-radius: 22px !important;
+    border: 3px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow:
+        0 5px 0 rgba(0, 0, 0, 0.3),
+        0 16px 48px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+    background: rgba(18, 18, 22, 0.97) !important;
+    backdrop-filter: blur(20px) !important;
+    overflow: hidden !important;
+}
+
+.profile-dropdown-btn {
+    border-radius: 0 !important;
+    transition: all 0.2s ease !important;
+}
+
+.profile-dropdown-btn:hover {
+    background: rgba(168, 85, 247, 0.1) !important;
+    padding-left: 1.2rem !important;
+}
+
+.profile-icon {
+    border: 3px solid rgba(168, 85, 247, 0.25) !important;
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.15);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.profile-icon:hover {
+    border-color: rgba(168, 85, 247, 0.5) !important;
+    box-shadow:
+        0 4px 0 rgba(80, 15, 160, 0.3),
+        0 0 16px rgba(168, 85, 247, 0.2) !important;
+    transform: scale(1.08);
+}
+
+/* ================================================
+   PHOTO MODAL — Cartoon style
+   ================================================ */
+.photo-modal-content {
+    border-radius: 28px !important;
+    border: 3px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow:
+        0 6px 0 rgba(0, 0, 0, 0.3),
+        0 25px 60px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+
+.photo-action-btn {
+    border-radius: 20px !important;
+    border: 2.5px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.15);
+}
+
+.photo-action-btn:hover {
+    transform: translateY(-3px) !important;
+    box-shadow:
+        0 6px 0 rgba(0, 0, 0, 0.15),
+        0 8px 20px rgba(0, 0, 0, 0.12) !important;
+}
+
+.photo-action-btn:active {
+    transform: translateY(1px) !important;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.15) !important;
+}
+
+.photo-modal-dropzone {
+    border-radius: 20px !important;
+    border: 3px dashed rgba(168, 85, 247, 0.25) !important;
+    background: rgba(109, 40, 217, 0.03);
+}
+
+.photo-modal-dropzone.drag-over {
+    border-color: rgba(168, 85, 247, 0.5) !important;
+    background: rgba(109, 40, 217, 0.08) !important;
+    box-shadow: 0 0 30px rgba(109, 40, 217, 0.1);
+}
+
+/* ================================================
+   NOTIFICATION — Cartoon toast
+   ================================================ */
+.dash-notification,
+.profile-notification {
+    border-radius: 20px !important;
+    border-width: 2.5px !important;
+    box-shadow:
+        0 4px 0 rgba(0, 0, 0, 0.2),
+        0 10px 40px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+
+/* ================================================
+   CREDIT CARD (Legacy)
+   ================================================ */
+.credit-card {
+    border-radius: 24px !important;
+    border: 3px solid rgba(255, 255, 255, 0.1);
+    box-shadow:
+        0 5px 0 rgba(0, 0, 0, 0.25),
+        0 12px 40px rgba(31, 38, 135, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+.bank-info-card {
+    border-radius: 20px !important;
+    border: 2.5px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.15);
+}
+
+/* ================================================
+   PROFILES CARDS SECTION — Visual card grid
+   ================================================ */
+.profile-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.2rem;
+}
+
+.profile-bank-card {
+    border-radius: 20px;
+    padding: 1.4rem;
+    background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 50%, #6d28d9 100%);
+    border: 3px solid rgba(255, 255, 255, 0.12);
+    box-shadow:
+        0 5px 0 rgba(0, 0, 0, 0.25),
+        0 10px 30px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    color: white;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    min-height: 170px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.profile-bank-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.profile-bank-card:hover {
+    transform: translateY(-5px);
+    box-shadow:
+        0 10px 0 rgba(0, 0, 0, 0.25),
+        0 16px 40px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.profile-bank-card.selected {
+    border-color: rgba(239, 68, 68, 0.6);
+    box-shadow:
+        0 5px 0 rgba(239, 68, 68, 0.35),
+        0 10px 30px rgba(239, 68, 68, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.profile-bank-card .card-chip-mini {
+    width: 36px;
+    height: 26px;
+    background: linear-gradient(135deg, #e5c07b, #d19a66);
+    border-radius: 6px;
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.profile-bank-card .card-number-display {
+    font-family: 'Courier New', monospace;
+    font-size: 1.05rem;
+    letter-spacing: 2px;
+    margin: 0.8rem 0;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.profile-bank-card .card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    font-size: 0.82rem;
+}
+
+.profile-bank-card .card-holder-name {
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    letter-spacing: 1px;
+    opacity: 0.9;
+}
+
+.profile-bank-card .card-expiry-display {
+    font-size: 0.78rem;
+    opacity: 0.85;
+}
+
+.profile-bank-card .card-type-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1.2rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 0.2rem 0.6rem;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Card select checkbox */
+.card-select-check {
+    position: absolute;
+    top: 0.8rem;
+    left: 0.8rem;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    background: rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    z-index: 2;
+}
+
+.card-select-check:hover {
+    border-color: rgba(255, 255, 255, 0.5);
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.profile-bank-card.selected .card-select-check {
+    background: #ef4444;
+    border-color: #ef4444;
+    box-shadow: 0 2px 0 rgba(180, 30, 30, 0.5);
+}
+
+/* Delete toolbar */
+.cards-delete-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 1rem;
+    background: rgba(239, 68, 68, 0.08);
+    border: 2.5px solid rgba(239, 68, 68, 0.2);
+    border-radius: 16px;
+    margin-bottom: 1rem;
+    animation: cartoonAppear 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.cards-delete-toolbar .selected-count {
+    color: #fca5a5;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.cards-delete-toolbar .btn-delete-selected {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    padding: 0.5rem 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 3px 0 rgba(180, 20, 20, 0.5);
+    transition: all 0.25s ease;
+    font-family: inherit;
+    font-size: 0.9rem;
+}
+
+.cards-delete-toolbar .btn-delete-selected:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 rgba(180, 20, 20, 0.5), 0 8px 20px rgba(239, 68, 68, 0.2);
+}
+
+.cards-delete-toolbar .btn-delete-selected:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 0 rgba(180, 20, 20, 0.5);
+}
+
+/* Confirm delete modal */
+.confirm-delete-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    animation: fadeIn 0.2s ease;
+}
+
+.confirm-delete-modal {
+    background: rgba(18, 18, 22, 0.97);
+    border: 3px solid rgba(239, 68, 68, 0.3);
+    border-radius: 28px;
+    padding: 2.5rem;
+    max-width: 420px;
+    width: 90%;
+    text-align: center;
+    box-shadow:
+        0 6px 0 rgba(0, 0, 0, 0.3),
+        0 24px 60px rgba(0, 0, 0, 0.5);
+    animation: cartoonAppear 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    font-family: var(--font-main);
+}
+
+.confirm-delete-modal .confirm-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.confirm-delete-modal h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.6rem;
+    color: white;
+}
+
+.confirm-delete-modal p {
+    color: var(--text-secondary);
+    margin-bottom: 1.8rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.confirm-delete-modal .confirm-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.confirm-delete-modal .btn-cancel-delete {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    background: rgba(255, 255, 255, 0.06);
+    color: white;
+    border: 2.5px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.2);
+    transition: all 0.2s ease;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.confirm-delete-modal .btn-cancel-delete:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 rgba(0, 0, 0, 0.2), 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.confirm-delete-modal .btn-confirm-delete {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white;
+    border: 2.5px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 3px 0 rgba(180, 20, 20, 0.5);
+    transition: all 0.2s ease;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.confirm-delete-modal .btn-confirm-delete:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 rgba(180, 20, 20, 0.5), 0 8px 20px rgba(239, 68, 68, 0.2);
+}
+
+/* Card removal animation */
+@keyframes cardRemove {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.5;
+        transform: scale(0.95);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(0.8) translateY(20px);
+    }
+}
+
+.profile-bank-card.removing {
+    animation: cardRemove 0.4s ease forwards;
+}
+
+/* ================================================
+   SECTION TITLES — Cartoon typography
+   ================================================ */
+.section-title {
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+    position: relative;
+    display: inline-block;
+}
+
+.transactions-title {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.greeting-section h1 {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* ================================================
+   SCROLLBAR — Subtle cartoon
+   ================================================ */
+.transactions-list::-webkit-scrollbar {
+    width: 5px !important;
+}
+
+.transactions-list::-webkit-scrollbar-thumb {
+    background: rgba(168, 85, 247, 0.25) !important;
+    border-radius: 10px !important;
+}
+
+.transactions-list::-webkit-scrollbar-thumb:hover {
+    background: rgba(168, 85, 247, 0.4) !important;
+}
+
+/* ================================================
+   ANIMATIONS
+   ================================================ */
+@keyframes cartoonAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.quick-stats-grid .stat-card {
+    animation: cartoonAppear 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.quick-stats-grid .stat-card:nth-child(1) {
+    animation-delay: 0.05s;
+}
+
+.quick-stats-grid .stat-card:nth-child(2) {
+    animation-delay: 0.12s;
+}
+
+.quick-stats-grid .stat-card:nth-child(3) {
+    animation-delay: 0.19s;
+}
+
+.stacked-cards-container .stacked-card {
+    animation: cartoonAppear 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.stacked-cards-container .stacked-card:nth-child(1) {
+    animation-delay: 0.05s;
+}
+
+.stacked-cards-container .stacked-card:nth-child(2) {
+    animation-delay: 0.12s;
+}
+
+.stacked-cards-container .stacked-card:nth-child(3) {
+    animation-delay: 0.19s;
+}
+
+.stacked-cards-container .stacked-card:nth-child(4) {
+    animation-delay: 0.26s;
+}
+
+.profile-cards-grid .profile-bank-card {
+    animation: cartoonAppear 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.profile-cards-grid .profile-bank-card:nth-child(1) {
+    animation-delay: 0.05s;
+}
+
+.profile-cards-grid .profile-bank-card:nth-child(2) {
+    animation-delay: 0.12s;
+}
+
+.profile-cards-grid .profile-bank-card:nth-child(3) {
+    animation-delay: 0.19s;
+}
+
+.profile-cards-grid .profile-bank-card:nth-child(4) {
+    animation-delay: 0.26s;
+}
+
+.profile-cards-grid .profile-bank-card:nth-child(5) {
+    animation-delay: 0.33s;
+}
+
+.profile-cards-grid .profile-bank-card:nth-child(6) {
+    animation-delay: 0.4s;
+}
+
+/* ================================================
+   RESPONSIVE REFINEMENTS
+   ================================================ */
+@media (max-width: 768px) {
+    .modal-container {
+        border-radius: 22px !important;
+        margin: 0 0.8rem !important;
+    }
+
+    .stat-card {
+        border-radius: 18px !important;
+    }
+
+    .balance-card-container {
+        border-radius: 22px !important;
+    }
+
+    .stacked-card {
+        border-radius: 20px !important;
+    }
+
+    .action-btn-circle {
+        border-radius: 16px !important;
+    }
+
+    .btn-large {
+        border-radius: 14px !important;
+    }
+
+    .profile-cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-bank-card {
+        min-height: 150px;
+    }
+
+    .confirm-delete-modal {
+        padding: 2rem;
+        border-radius: 22px;
+    }
+}

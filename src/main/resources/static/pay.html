@@ -1,0 +1,102 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagar a Usuario - VeloPay</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/v2-style.css">
+    
+<style>
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+    }
+    .pay-container {
+        width: 90%;
+        max-width: 400px;
+        text-align: center;
+        padding: 2.5rem;
+    }
+    .user-photo {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        margin: 0 auto 1.5rem;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--glass-border);
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 0 20px rgba(0, 240, 255, 0.1);
+    }
+    .user-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .amount-input {
+        font-size: 2.5rem;
+        background: transparent;
+        border: none;
+        color: var(--text-primary);
+        text-align: center;
+        width: 100%;
+        margin-bottom: 1.5rem;
+        font-weight: 700;
+        font-family: 'Space Grotesk', sans-serif;
+    }
+    .amount-input:focus {
+        outline: none;
+    }
+    input::placeholder {
+        color: var(--text-muted);
+    }
+</style>
+</head>
+
+<body>
+    <div class="glass-panel pay-container" id="payContainer">
+        <div class="user-photo">
+            <img id="payUserPhoto" style="display:none;">
+            
+<span id="payUserEmoji" style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:var(--text-muted);">
+    <svg style="width:50%;height:50%;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+        <circle cx="12" cy="7" r="4"></circle>
+    </svg>
+</span>
+        </div>
+        <h2 id="payUserName" style="margin-bottom: 0.5rem;">Cargando...</h2>
+        <p style="color: #7a7a9e; margin-bottom: 2rem;">te está solicitando un pago</p>
+
+        <form id="payForm">
+            <div style="position: relative;">
+                <span
+                    style="position: absolute; left: 20%; top: 50%; transform: translateY(-50%); font-size: 2.5rem; color: rgba(0, 240, 255, 0.4);">$</span>
+                <input type="number" id="payAmount" class="amount-input" placeholder="0.00" step="0.01" min="0.01"
+                    required>
+            </div>
+
+            <input type="text" id="payMessage" placeholder="Mensaje (opcional)"
+                style="width: 100%; padding: 1rem; background: rgba(10, 10, 30, 0.8); border: 1px solid rgba(0, 240, 255, 0.15); border-radius: 12px; color: #e0e0ff; margin-bottom: 1.5rem; font-family: 'Space Grotesk', sans-serif;">
+
+            <button type="submit" class="btn btn-primary btn-block btn-large">Enviar Dinero</button>
+        </form>
+
+        <p id="payStatus" style="margin-top: 1rem; color: #00f0ff; text-shadow: 0 0 8px rgba(0, 240, 255, 0.3);"></p>
+        <p style="margin-top: 2rem; font-size: 0.8rem; color: #7a7a9e;">VeloPay Secure Pay</p>
+    </div>
+
+    <script src="js/pay.js"></script>
+</body>
+
+</html>

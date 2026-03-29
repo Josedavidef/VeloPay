@@ -1,0 +1,641 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VeloPay - Tu Cartera Digital</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/v2-style.css">
+
+<style>
+    /* Fix header transparency */
+    .header {
+        background: rgba(10, 14, 23, 0.5) !important;
+        backdrop-filter: blur(16px) !important;
+        -webkit-backdrop-filter: blur(16px) !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+    }
+
+    /* Fix panels hiding the glass effect */
+    .feature-card, .pricing-card, .auth-form, .about-glass-card {
+        overflow: visible !important;
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+
+    /* Fix background segments having different colors */
+    main.hero, section.app-info, section.about-section, section.pricing-section {
+        background: transparent !important;
+    }
+
+    
+    /* Force completely uniform background in index.html */
+    body, main, section, header, footer {
+        background-color: transparent !important;
+        background-image: none !important;
+    }
+    body {
+        background-color: var(--bg-dark) !important;
+    }
+    .features-grid { margin-top: 2rem; }
+
+    /* Ensure body doesn't flex in index */
+    body {
+        display: block !important;
+        margin: 0;
+        padding: 0;
+    }
+</style>
+
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="32" height="32" rx="8" fill="url(#logoGrad)" />
+                <path d="M8 12L16 8L24 12L20 14L16 12L12 14L8 12Z" fill="white" opacity="0.9" />
+                <path d="M8 16L16 20L24 16" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.7" />
+                <path d="M8 20L16 24L24 20" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.5" />
+                <defs>
+                    <linearGradient id="logoGrad" x1="0" y1="0" x2="32" y2="32">
+                        <stop stop-color="#00f0ff" />
+                        <stop offset="1" stop-color="#ff00e5" />
+                    </linearGradient>
+                </defs>
+            </svg>
+            <span>VeloPay</span>
+        </div>
+        <nav class="nav-buttons">
+            <button id="loginBtn" class="btn btn-secondary">Iniciar Sesión</button>
+            <button id="registerBtn" class="btn btn-primary">Registrarse</button>
+        </nav>
+    </header>
+
+    <main class="hero">
+        <div class="hero-content">
+            <div class="badge">Nueva Generación</div>
+            <h1>Tu dinero, <br> <span class="gradient-text">sin límites.</span></h1>
+            <p>Gestiona tus finanzas con la seguridad y rapidez que mereces. Una cartera digital diseñada para el
+                futuro.</p>
+            <div class="hero-actions">
+                <button class="btn btn-primary btn-large"
+                    onclick="document.getElementById('registerBtn').click()">Empezar Ahora</button>
+                <button class="btn btn-outline btn-large"
+                    onclick="document.getElementById('app-info').scrollIntoView({behavior: 'smooth'})">Saber
+                    más</button>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="card-visual">
+                <div class="card-chip"></div>
+                <div class="card-number">**** **** **** 4289</div>
+                <div class="card-holder">USUARIO</div>
+            </div>
+        </div>
+    </main>
+
+    <!-- App Info Section -->
+    <section id="app-info" class="app-info">
+        <div class="info-container">
+            <h2 class="section-title">¿Por qué elegir <span class="gradient-text">VeloPay?</span></h2>
+            <p class="section-subtitle">Descubre las características que hacen de nuestra plataforma la mejor opción
+                para tus finanzas.</p>
+
+            <div class="features-grid">
+                <div class="glass-panel feature-card" style="padding: 2rem; display: flex; flex-direction: column; gap: 1rem;">
+                    
+<div class="feature-icon" style="background:rgba(255,255,255,0.05); padding:1rem; border-radius:50%; width:fit-content; border:1px solid rgba(255,255,255,0.1)">
+    <svg class="geom-icon success" viewBox="0 0 24 24" style="width:28px;height:28px;">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2" stroke="currentColor"></rect>
+        <path d="M7 11V7a5 5 0 0110 0v4" stroke="currentColor"></path>
+    </svg>
+</div>
+                    <h3>Seguridad de nivel bancario</h3>
+                    <p>Tus datos y tu dinero están protegidos con encriptación de última generación y autenticación
+                        biométrica.</p>
+                </div>
+                <div class="glass-panel feature-card" style="padding: 2rem; display: flex; flex-direction: column; gap: 1rem;">
+                    
+<div class="feature-icon" style="background:rgba(255,255,255,0.05); padding:1rem; border-radius:50%; width:fit-content; border:1px solid rgba(255,255,255,0.1)">
+    <svg class="geom-icon flow" viewBox="0 0 24 24" style="width:28px;height:28px;">
+        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" stroke="currentColor"></polygon>
+    </svg>
+</div>
+                    <h3>Transacciones instantáneas</h3>
+                    <p>Envía y recibe dinero en segundos, sin importar dónde estés o qué hora sea. Olvídate de las
+                        esperas.</p>
+                </div>
+                <div class="glass-panel feature-card" style="padding: 2rem; display: flex; flex-direction: column; gap: 1rem;">
+                    
+<div class="feature-icon" style="background:rgba(255,255,255,0.05); padding:1rem; border-radius:50%; width:fit-content; border:1px solid rgba(255,255,255,0.1)">
+    <svg class="geom-icon alert" viewBox="0 0 24 24" style="width:28px;height:28px;">
+        <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor"></rect>
+        <path d="M3 9h18 M9 21V9" stroke="currentColor"></path>
+    </svg>
+</div>
+                    <h3>Control total</h3>
+                    <p>Analiza tus gastos, establece presupuestos y recibe notificaciones en tiempo real sobre cada
+                        movimiento.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="sobre-nosotros" class="about-section">
+        <div class="about-container">
+            <div class="about-content">
+                <h2 class="section-title">Sobre <span class="gradient-text">VeloPay</span></h2>
+                <p>Nacimos con una misión clara: democratizar el acceso a herramientas financieras de alta calidad.
+                    Creemos que la tecnología debe ser una aliada para tu crecimiento económico, no un obstáculo.</p>
+                <p>En VeloPay trabajamos incansablemente para que gestionar tu dinero sea más fácil, rápido y
+                    seguro que nunca.</p>
+            </div>
+            <div class="about-visual">
+                <div class="glass-panel about-glass-card">
+                    <h3>Nuestra Misión</h3>
+                    <p>Revolucionar tus finanzas personales garantizando velocidad e innovación en cada transacción.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tarifas" class="pricing-section">
+        <div class="pricing-container">
+            <h2 class="section-title">Nuestras <span class="gradient-text">Tarifas</span></h2>
+            <p class="section-subtitle">Planes diseñados para cada etapa de tu vida financiera</p>
+            <div class="pricing-grid">
+                <div class="glass-panel pricing-card" style="background: var(--glass-bg); padding: 2rem;">
+                    <h3>Free</h3>
+                    <div class="price">$0<span>/mes</span></div>
+                    <ul>
+                        <li style="display:flex; align-items:center; margin-bottom:0.8rem;">
+<svg class="geom-icon success" viewBox="0 0 24 24" style="display:inline-block; vertical-align:middle; width:16px; height:16px; margin-right:0.5rem;">
+    <path d="M12 2A10 10 0 1 1 2 12" stroke-dasharray="60" stroke-dashoffset="0" stroke-linecap="round"></path>
+    <circle cx="12" cy="12" r="3" fill="currentColor"></circle>
+</svg> Límite mensual: 1,000 USD</li>
+                        <li style="display:flex; align-items:center; margin-bottom:0.8rem;">
+<svg class="geom-icon success" viewBox="0 0 24 24" style="display:inline-block; vertical-align:middle; width:16px; height:16px; margin-right:0.5rem;">
+    <path d="M12 2A10 10 0 1 1 2 12" stroke-dasharray="60" stroke-dashoffset="0" stroke-linecap="round"></path>
+    <circle cx="12" cy="12" r="3" fill="currentColor"></circle>
+</svg> Tarjeta digital básica</li>
+                        <li style="display:flex; align-items:center; margin-bottom:0.8rem;">
+<svg class="geom-icon success" viewBox="0 0 24 24" style="display:inline-block; vertical-align:middle; width:16px; height:16px; margin-right:0.5rem;">
+    <path d="M12 2A10 10 0 1 1 2 12" stroke-dasharray="60" stroke-dashoffset="0" stroke-linecap="round"></path>
+    <circle cx="12" cy="12" r="3" fill="currentColor"></circle>
+</svg> Hasta 2 bolsillos</li>
+                        <li style="display:flex; align-items:center; margin-bottom:0.8rem;">
+<svg class="geom-icon success" viewBox="0 0 24 24" style="display:inline-block; vertical-align:middle; width:16px; height:16px; margin-right:0.5rem;">
+    <path d="M12 2A10 10 0 1 1 2 12" stroke-dasharray="60" stroke-dashoffset="0" stroke-linecap="round"></path>
+    <circle cx="12" cy="12" r="3" fill="currentColor"></circle>
+</svg> Historial de 30 días</li>
+                        <li style="display:flex; align-items:center; margin-bottom:0.8rem;">
+<svg class="geom-icon success" viewBox="0 0 24 24" style="display:inline-block; vertical-align:middle; width:16px; height:16px; margin-right:0.5rem;">
+    <path d="M12 2A10 10 0 1 1 2 12" stroke-dasharray="60" stroke-dashoffset="0" stroke-linecap="round"></path>
+    <circle cx="12" cy="12" r="3" fill="currentColor"></circle>
+</svg> Soporte por email</li>
+                    </ul>
+                    <button class="btn btn-outline btn-block" style="margin-top:1rem"
+                        onclick="selectTier('Free')">Elegir Free</button>
+                </div>
+                <div class="glass-panel pricing-card premium" style="background: rgba(139, 92, 246, 0.1); border-color: var(--grad-violet); padding: 2rem;">
+                    <div class="badge">Más Popular</div>
+                    <h3>Pro</h3>
+                    <div class="price">9.99<span>/mes</span></div>
+                    <ul>
+                        <li style="display:flex; align-items:center; margin-bottom:0.8rem;">
+<svg class="geom-icon success" viewBox="0 0 24 24" style="display:inline-block; vertical-align:middle; width:16px; height:16px; margin-right:0.5rem;">
+    <path d="M12 2A10 10 0 1 1 2 12" stroke-dasharray="60" stroke-dashoffset="0" stroke-linecap="round"></path>
+    <circle cx="12" cy="12" r="3" fill="currentColor"></circle>
+</svg> Límite mensual: 10,000 USD</li>
+                        <li style="display:flex; align-items:center; margin-bottom:0.8rem;">
+<svg class="geom-icon success" viewBox="0 0 24 24" style="display:inline-block; vertical-align:middle; width:16px; height:16px; margin-right:0.5rem;">
+    <path d="M12 2A10 10 0 1 1 2 12" stroke-dasharray="60" stroke-dashoffset="0" stroke-linecap="round"></path>
+    <circle cx="12" cy="12" r="3" fill="currentColor"></circle>
+</svg> Tarjeta virtual personalizable</li>
+                        <li style="display:flex; align-items:center; margin-bottom:0.8rem;">
+<svg class="geom-icon success" viewBox="0 0 24 24" style="display:inline-block; vertical-align:middle; width:16px; height:16px; margin-right:0.5rem;">
+    <path d="M12 2A10 10 0 1 1 2 12" stroke-dasharray="60" stroke-dashoffset="0" stroke-linecap="round"></path>
+    <circle cx="12" cy="12" r="3" fill="currentColor"></circle>
+</svg> Bolsillos ilimitados</li>
+                        <li style="display:flex; align-items:center; margin-bottom:0.8rem;">
+<svg class="geom-icon success" viewBox="0 0 24 24" style="display:inline-block; vertical-align:middle; width:16px; height:16px; margin-right:0.5rem;">
+    <path d="M12 2A10 10 0 1 1 2 12" stroke-dasharray="60" stroke-dashoffset="0" stroke-linecap="round"></path>
+    <circle cx="12" cy="12" r="3" fill="currentColor"></circle>
+</svg> Presupuestos mensuales</li>
+                        <li style="display:flex; align-items:center; margin-bottom:0.8rem;">
+<svg class="geom-icon success" viewBox="0 0 24 24" style="display:inline-block; vertical-align:middle; width:16px; height:16px; margin-right:0.5rem;">
+    <path d="M12 2A10 10 0 1 1 2 12" stroke-dasharray="60" stroke-dashoffset="0" stroke-linecap="round"></path>
+    <circle cx="12" cy="12" r="3" fill="currentColor"></circle>
+</svg> Historial completo</li>
+                        <li style="display:flex; align-items:center; margin-bottom:0.8rem;">
+<svg class="geom-icon success" viewBox="0 0 24 24" style="display:inline-block; vertical-align:middle; width:16px; height:16px; margin-right:0.5rem;">
+    <path d="M12 2A10 10 0 1 1 2 12" stroke-dasharray="60" stroke-dashoffset="0" stroke-linecap="round"></path>
+    <circle cx="12" cy="12" r="3" fill="currentColor"></circle>
+</svg> Soporte prioritario 24/7</li>
+                        <li style="display:flex; align-items:center; margin-bottom:0.8rem;">
+<svg class="geom-icon success" viewBox="0 0 24 24" style="display:inline-block; vertical-align:middle; width:16px; height:16px; margin-right:0.5rem;">
+    <path d="M12 2A10 10 0 1 1 2 12" stroke-dasharray="60" stroke-dashoffset="0" stroke-linecap="round"></path>
+    <circle cx="12" cy="12" r="3" fill="currentColor"></circle>
+</svg> Exportar reportes (CSV/PDF)</li>
+                    </ul>
+                    <button class="btn btn-primary btn-block" style="margin-top:1rem" onclick="selectTier('Pro')">Elegir
+                        Pro</button>
+                </div>
+                <div class="glass-panel pricing-card" style="background: var(--glass-bg); padding: 2rem;">
+                    <h3>Ultra</h3>
+                    <div class="price">$24.99<span>/mes</span></div>
+                    <ul>
+                        <li style="display:flex; align-items:center; margin-bottom:0.8rem;">
+<svg class="geom-icon success" viewBox="0 0 24 24" style="display:inline-block; vertical-align:middle; width:16px; height:16px; margin-right:0.5rem;">
+    <path d="M12 2A10 10 0 1 1 2 12" stroke-dasharray="60" stroke-dashoffset="0" stroke-linecap="round"></path>
+    <circle cx="12" cy="12" r="3" fill="currentColor"></circle>
+</svg> Sin límite de transacciones</li>
+                        <li style="display:flex; align-items:center; margin-bottom:0.8rem;">
+<svg class="geom-icon success" viewBox="0 0 24 24" style="display:inline-block; vertical-align:middle; width:16px; height:16px; margin-right:0.5rem;">
+    <path d="M12 2A10 10 0 1 1 2 12" stroke-dasharray="60" stroke-dashoffset="0" stroke-linecap="round"></path>
+    <circle cx="12" cy="12" r="3" fill="currentColor"></circle>
+</svg> Tarjeta metálica exclusiva</li>
+                        <li style="display:flex; align-items:center; margin-bottom:0.8rem;">
+<svg class="geom-icon success" viewBox="0 0 24 24" style="display:inline-block; vertical-align:middle; width:16px; height:16px; margin-right:0.5rem;">
+    <path d="M12 2A10 10 0 1 1 2 12" stroke-dasharray="60" stroke-dashoffset="0" stroke-linecap="round"></path>
+    <circle cx="12" cy="12" r="3" fill="currentColor"></circle>
+</svg> Bolsillos ilimitados</li>
+                        <li style="display:flex; align-items:center; margin-bottom:0.8rem;">
+<svg class="geom-icon success" viewBox="0 0 24 24" style="display:inline-block; vertical-align:middle; width:16px; height:16px; margin-right:0.5rem;">
+    <path d="M12 2A10 10 0 1 1 2 12" stroke-dasharray="60" stroke-dashoffset="0" stroke-linecap="round"></path>
+    <circle cx="12" cy="12" r="3" fill="currentColor"></circle>
+</svg> Presupuestos avanzados con IA</li>
+                        <li style="display:flex; align-items:center; margin-bottom:0.8rem;">
+<svg class="geom-icon success" viewBox="0 0 24 24" style="display:inline-block; vertical-align:middle; width:16px; height:16px; margin-right:0.5rem;">
+    <path d="M12 2A10 10 0 1 1 2 12" stroke-dasharray="60" stroke-dashoffset="0" stroke-linecap="round"></path>
+    <circle cx="12" cy="12" r="3" fill="currentColor"></circle>
+</svg> Historial completo + analytics</li>
+                        <li style="display:flex; align-items:center; margin-bottom:0.8rem;">
+<svg class="geom-icon success" viewBox="0 0 24 24" style="display:inline-block; vertical-align:middle; width:16px; height:16px; margin-right:0.5rem;">
+    <path d="M12 2A10 10 0 1 1 2 12" stroke-dasharray="60" stroke-dashoffset="0" stroke-linecap="round"></path>
+    <circle cx="12" cy="12" r="3" fill="currentColor"></circle>
+</svg> Soporte VIP dedicado</li>
+                        <li style="display:flex; align-items:center; margin-bottom:0.8rem;">
+<svg class="geom-icon success" viewBox="0 0 24 24" style="display:inline-block; vertical-align:middle; width:16px; height:16px; margin-right:0.5rem;">
+    <path d="M12 2A10 10 0 1 1 2 12" stroke-dasharray="60" stroke-dashoffset="0" stroke-linecap="round"></path>
+    <circle cx="12" cy="12" r="3" fill="currentColor"></circle>
+</svg> Retiros sin comisión</li>
+                        <li style="display:flex; align-items:center; margin-bottom:0.8rem;">
+<svg class="geom-icon success" viewBox="0 0 24 24" style="display:inline-block; vertical-align:middle; width:16px; height:16px; margin-right:0.5rem;">
+    <path d="M12 2A10 10 0 1 1 2 12" stroke-dasharray="60" stroke-dashoffset="0" stroke-linecap="round"></path>
+    <circle cx="12" cy="12" r="3" fill="currentColor"></circle>
+</svg> API para desarrolladores</li>
+                    </ul>
+                    <button class="btn btn-outline btn-block" style="margin-top:1rem"
+                        onclick="selectTier('Ultra')">Elegir Ultra</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="32" height="32" rx="8" fill="url(#logoGrad2)" />
+                        <path d="M8 12L16 8L24 12L20 14L16 12L12 14L8 12Z" fill="white" opacity="0.9" />
+                        <path d="M8 16L16 20L24 16" stroke="white" stroke-width="2" stroke-linecap="round"
+                            opacity="0.7" />
+                        <path d="M8 20L16 24L24 20" stroke="white" stroke-width="2" stroke-linecap="round"
+                            opacity="0.5" />
+                        <defs>
+                            <linearGradient id="logoGrad2" x1="0" y1="0" x2="32" y2="32">
+                                <stop stop-color="#00f0ff" />
+                                <stop offset="1" stop-color="#ff00e5" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <span>VeloPay</span>
+                </div>
+                <p>La revolución financiera al alcance de tu mano. Gestiona tu dinero de forma inteligente y segura.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <div class="link-group">
+                    <h4>Producto</h4>
+                    <a href="#app-info">Características</a>
+                    <a href="#tarifas">Tarifas</a>
+                    <a href="#" onclick="openFooterModal('seguridad');return false;">Seguridad</a>
+                </div>
+                <div class="link-group">
+                    <h4>Compañía</h4>
+                    <a href="#sobre-nosotros">Sobre Nosotros</a>
+                    <a href="#" onclick="openFooterModal('blog');return false;">Blog</a>
+                    <a href="#" onclick="openFooterModal('carreras');return false;">Carreras</a>
+                </div>
+                <div class="link-group">
+                    <h4>Soporte</h4>
+                    <a href="#" onclick="openFooterModal('ayuda');return false;">Centro de Ayuda</a>
+                    <a href="#" onclick="openFooterModal('contacto');return false;">Contacto</a>
+                    <a href="#" onclick="openFooterModal('terminos');return false;">Términos y Condiciones</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 VeloPay. Todos los derechos reservados.</p>
+            <div class="social-links">
+                <a href="#">Twitter</a>
+                <a href="#">LinkedIn</a>
+                <a href="#">Instagram</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal-overlay hidden">
+        <div class="modal-container">
+            <button id="closeLoginModal" class="close-btn">&times;</button>
+            <div class="glass-panel auth-form" style="max-width: 400px; margin: 2rem auto;">
+                <h2>Bienvenido de nuevo</h2>
+                <p class="subtitle">Accede a tu cuenta para continuar</p>
+
+                <form id="loginFormEl">
+                    <div class="input-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" placeholder="nombre@ejemplo.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="loginPassword">Contraseña</label>
+                        <input type="password" id="loginPassword" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Entrar</button>
+                </form>
+
+                <div class="auth-divider">
+                    <span>o inicia sesión con</span>
+                </div>
+
+                <button class="btn btn-google btn-block"
+                    onclick="alert('🔜 Inicio con Google estará disponible próximamente. Por favor usa email y contraseña.');return false;">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M17.64 9.205c0-.639-.057-1.252-.164-1.841H9v3.481h4.844a4.14 4.14 0 01-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615z"
+                            fill="#4285F4" />
+                        <path
+                            d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 009 18z"
+                            fill="#34A853" />
+                        <path
+                            d="M3.964 10.71A5.41 5.41 0 013.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 000 9c0 1.452.348 2.827.957 4.042l3.007-2.332z"
+                            fill="#FBBC05" />
+                        <path
+                            d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 00.957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z"
+                            fill="#EA4335" />
+                    </svg> Continuar con Google
+                </button>
+
+                <p class="switch-auth">¿No tienes cuenta? <a href="#" id="openRegisterModal">Regístrate</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal-overlay hidden">
+        <div class="modal-container">
+            <button id="closeRegisterModal" class="close-btn">&times;</button>
+            <div class="glass-panel auth-form" style="max-width: 400px; margin: 2rem auto;">
+                <h2>Crear Cuenta</h2>
+                <p class="subtitle">Únete a la revolución financiera</p>
+
+                <form id="registerFormEl">
+                    <div class="input-group">
+                        <label for="regName">Nombre Completo</label>
+                        <input type="text" id="regName" placeholder="Juan Pérez" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="regUsername">Nombre de Usuario</label>
+                        <input type="text" id="regUsername" placeholder="juanperez" pattern="[a-zA-Z0-9_]{3,20}"
+                            required>
+                        <small id="usernameHint"
+                            style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.25rem; display: block;">3-20
+                            caracteres (letras, números, guión bajo)</small>
+                        <small id="usernameStatus"
+                            style="font-size: 0.8rem; margin-top: 0.25rem; display: none;"></small>
+                    </div>
+                    <div class="input-group">
+                        <label for="regEmail">Email</label>
+                        <input type="email" id="regEmail" placeholder="nombre@ejemplo.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="regDocumentType">Tipo de Documento</label>
+                        <select id="regDocumentType" required
+                            style="padding: 0.75rem; border-radius: var(--radius-sm); border: 1px solid var(--glass-border); background: var(--glass-bg); color: var(--text-primary); font-family: 'Outfit', sans-serif; font-size: 1rem;">
+                            <option value="cc">Cédula de Ciudadanía</option>
+                            <option value="ti">Tarjeta de Identidad</option>
+                            <option value="passport">Pasaporte</option>
+                            <option value="license">Licencia de Conducción</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="regDocumentNumber">Número de Documento</label>
+                        <input type="text" id="regDocumentNumber" placeholder="Ej: 12345678" required>
+                    </div>
+                    <div class="input-group" id="regCountryWrapper">
+                        <label for="regCountry">País</label>
+                        <div class="custom-select-wrapper">
+                            <input type="text" id="regCountry" placeholder="Selecciona tu país" required
+                                autocomplete="off">
+                            <span class="select-arrow">▼</span>
+                        </div>
+                        <div id="regCountrySuggestions" class="country-suggestions hidden"></div>
+                    </div>
+                    <div class="input-group">
+                        <label for="regPassword">Contraseña</label>
+                        <input type="password" id="regPassword" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Crear Cuenta</button>
+                </form>
+
+                <div class="auth-divider">
+                    <span>o regístrate con</span>
+                </div>
+
+                <button class="btn btn-google btn-block"
+                    onclick="alert('🔜 Inicio con Google estará disponible próximamente. Por favor usa email y contraseña.');return false;">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M17.64 9.205c0-.639-.057-1.252-.164-1.841H9v3.481h4.844a4.14 4.14 0 01-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615z"
+                            fill="#4285F4" />
+                        <path
+                            d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 009 18z"
+                            fill="#34A853" />
+                        <path
+                            d="M3.964 10.71A5.41 5.41 0 013.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 000 9c0 1.452.348 2.827.957 4.042l3.007-2.332z"
+                            fill="#FBBC05" />
+                        <path
+                            d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 00.957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z"
+                            fill="#EA4335" />
+                    </svg> Continuar con Google
+                </button>
+
+                <p class="switch-auth">¿Ya tienes cuenta? <a href="#" id="openLoginModal">Inicia Sesión</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Content Modal -->
+    <div id="footerModal" class="modal-overlay hidden">
+        <div class="modal-container" style="max-width: 600px;">
+            <button class="close-btn"
+                onclick="document.getElementById('footerModal').classList.add('hidden')">&times;</button>
+            <div id="footerModalContent"></div>
+        </div>
+    </div>
+
+    <script src="js/countries.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        const footerData = {
+            seguridad: {
+                title: '🔒 Seguridad',
+                content: `<p style="color:var(--text-secondary);line-height:1.8;margin-bottom:1rem;">En VeloPay, tu seguridad es nuestra prioridad número uno.</p>
+                <ul style="list-style:none;display:flex;flex-direction:column;gap:1rem;">
+                    <li style="padding:1rem;background:rgba(0,240,255,0.03);border:1px solid rgba(0,240,255,0.1);border-radius:12px;">🛡️ <strong>Encriptación AES-256</strong> — Todos tus datos están protegidos con encriptación de grado militar.</li>
+                    <li style="padding:1rem;background:rgba(0,240,255,0.03);border:1px solid rgba(0,240,255,0.1);border-radius:12px;">🔐 <strong>Autenticación JWT</strong> — Tokens seguros para cada sesión activa.</li>
+                    <li style="padding:1rem;background:rgba(0,240,255,0.03);border:1px solid rgba(0,240,255,0.1);border-radius:12px;">📱 <strong>Monitoreo 24/7</strong> — Detectamos actividad sospechosa en tiempo real.</li>
+                    <li style="padding:1rem;background:rgba(0,240,255,0.03);border:1px solid rgba(0,240,255,0.1);border-radius:12px;">🏦 <strong>Cumplimiento PCI DSS</strong> — Seguimos los estándares más altos de la industria financiera.</li>
+                </ul>`
+            },
+            blog: {
+                title: '📰 Blog',
+                content: `<div style="display:flex;flex-direction:column;gap:1.5rem;">
+                    <div style="padding:1.5rem;background:rgba(0,240,255,0.03);border:1px solid rgba(0,240,255,0.1);border-radius:12px;">
+                        <p style="color:var(--primary-color);font-size:0.8rem;margin-bottom:0.5rem;">18 Mar 2026</p>
+                        <h4 style="margin-bottom:0.5rem;">Lanzamiento de VeloPay 2.0 con Diseño Neón</h4>
+                        <p style="color:var(--text-secondary);font-size:0.9rem;">Presentamos nuestra nueva interfaz futurista con efectos neón y experiencia mejorada.</p>
+                    </div>
+                    <div style="padding:1.5rem;background:rgba(0,240,255,0.03);border:1px solid rgba(0,240,255,0.1);border-radius:12px;">
+                        <p style="color:var(--primary-color);font-size:0.8rem;margin-bottom:0.5rem;">15 Mar 2026</p>
+                        <h4 style="margin-bottom:0.5rem;">5 Tips para Gestionar tu Presupuesto Mensual</h4>
+                        <p style="color:var(--text-secondary);font-size:0.9rem;">Aprende a utilizar los presupuestos inteligentes de VeloPay para controlar tus gastos.</p>
+                    </div>
+                    <div style="padding:1.5rem;background:rgba(0,240,255,0.03);border:1px solid rgba(0,240,255,0.1);border-radius:12px;">
+                        <p style="color:var(--primary-color);font-size:0.8rem;margin-bottom:0.5rem;">10 Mar 2026</p>
+                        <h4 style="margin-bottom:0.5rem;">Nuevos Planes Pro y Ultra Disponibles</h4>
+                        <p style="color:var(--text-secondary);font-size:0.9rem;">Descubre los beneficios exclusivos de nuestros nuevos planes de suscripción.</p>
+                    </div>
+                </div>`
+            },
+            carreras: {
+                title: '💼 Carreras en VeloPay',
+                content: `<p style="color:var(--text-secondary);line-height:1.8;margin-bottom:1.5rem;">Únete a nuestro equipo y ayúdanos a construir el futuro de las finanzas digitales.</p>
+                <div style="display:flex;flex-direction:column;gap:1rem;">
+                    <div style="padding:1.2rem;background:rgba(0,240,255,0.03);border:1px solid rgba(0,240,255,0.1);border-radius:12px;display:flex;justify-content:space-between;align-items:center;">
+                        <div><strong>Backend Developer (Java)</strong><br><span style="color:var(--text-secondary);font-size:0.85rem;">Remoto · Tiempo completo</span></div>
+                        <span style="color:var(--primary-color);">Abierta</span>
+                    </div>
+                    <div style="padding:1.2rem;background:rgba(0,240,255,0.03);border:1px solid rgba(0,240,255,0.1);border-radius:12px;display:flex;justify-content:space-between;align-items:center;">
+                        <div><strong>UI/UX Designer</strong><br><span style="color:var(--text-secondary);font-size:0.85rem;">Remoto Â· Tiempo completo</span></div>
+                        <span style="color:var(--primary-color);">Abierta</span>
+                    </div>
+                    <div style="padding:1.2rem;background:rgba(0,240,255,0.03);border:1px solid rgba(0,240,255,0.1);border-radius:12px;display:flex;justify-content:space-between;align-items:center;">
+                        <div><strong>DevOps Engineer</strong><br><span style="color:var(--text-secondary);font-size:0.85rem;">Remoto Â· Tiempo completo</span></div>
+                        <span style="color:#39ff14;">Nueva</span>
+                    </div>
+                </div>
+                <p style="color:var(--text-secondary);margin-top:1.5rem;font-size:0.9rem;">📧 Envía tu CV a <span style="color:var(--primary-color);">careers@VeloPay.com</span></p>`
+            },
+            ayuda: {
+                title: '❓ Centro de Ayuda',
+                content: `<div style="display:flex;flex-direction:column;gap:1rem;">
+                    <details style="padding:1rem;background:rgba(0,240,255,0.03);border:1px solid rgba(0,240,255,0.1);border-radius:12px;cursor:pointer;">
+                        <summary style="font-weight:600;">¿Cómo creo una cuenta?</summary>
+                        <p style="color:var(--text-secondary);margin-top:0.8rem;font-size:0.9rem;">Haz clic en "Registrarse", completa tus datos (nombre, email, documento, país y contraseña) y listo. Tu cuenta se activa inmediatamente.</p>
+                    </details>
+                    <details style="padding:1rem;background:rgba(0,240,255,0.03);border:1px solid rgba(0,240,255,0.1);border-radius:12px;cursor:pointer;">
+                        <summary style="font-weight:600;">¿Cómo deposito dinero?</summary>
+                        <p style="color:var(--text-secondary);margin-top:0.8rem;font-size:0.9rem;">En el Dashboard, haz clic en "Depositar", elige tu método de pago (tarjeta guardada o nueva) e ingresa el monto.</p>
+                    </details>
+                    <details style="padding:1rem;background:rgba(0,240,255,0.03);border:1px solid rgba(0,240,255,0.1);border-radius:12px;cursor:pointer;">
+                        <summary style="font-weight:600;">¿Cómo envío dinero a otro usuario?</summary>
+                        <p style="color:var(--text-secondary);margin-top:0.8rem;font-size:0.9rem;">Usa la opción "Enviar" en el Dashboard, ingresa el nombre de usuario del destinatario y el monto.</p>
+                    </details>
+                    <details style="padding:1rem;background:rgba(0,240,255,0.03);border:1px solid rgba(0,240,255,0.1);border-radius:12px;cursor:pointer;">
+                        <summary style="font-weight:600;">¿Qué son los bolsillos?</summary>
+                        <p style="color:var(--text-secondary);margin-top:0.8rem;font-size:0.9rem;">Los bolsillos son sub-cuentas dentro de tu wallet para organizar tu dinero por categorías (viajes, ahorro, etc.).</p>
+                    </details>
+                    <details style="padding:1rem;background:rgba(0,240,255,0.03);border:1px solid rgba(0,240,255,0.1);border-radius:12px;cursor:pointer;">
+                        <summary style="font-weight:600;">¿Cómo funciona el presupuesto?</summary>
+                        <p style="color:var(--text-secondary);margin-top:0.8rem;font-size:0.9rem;">Crea categorías de presupuesto mensual, asigna un monto límite y el sistema te alertará cuando estés cerca de alcanzarlo.</p>
+                    </details>
+                </div>`
+            },
+            contacto: {
+                title: '📞 Contacto',
+                content: `<div style="display:flex;flex-direction:column;gap:1.5rem;">
+                    <div style="padding:1.5rem;background:rgba(0,240,255,0.03);border:1px solid rgba(0,240,255,0.1);border-radius:12px;text-align:center;">
+                        <div style="font-size:2rem;margin-bottom:0.5rem;">📧</div>
+                        <strong>Email</strong>
+                        <p style="color:var(--primary-color);margin-top:0.3rem;">soporte@VeloPay.com</p>
+                    </div>
+                    <div style="padding:1.5rem;background:rgba(0,240,255,0.03);border:1px solid rgba(0,240,255,0.1);border-radius:12px;text-align:center;">
+                        <div style="font-size:2rem;margin-bottom:0.5rem;">💬</div>
+                        <strong>Chat en Vivo</strong>
+                        <p style="color:var(--text-secondary);margin-top:0.3rem;">Disponible en el Dashboard (widget de soporte)</p>
+                    </div>
+                    <div style="padding:1.5rem;background:rgba(0,240,255,0.03);border:1px solid rgba(0,240,255,0.1);border-radius:12px;text-align:center;">
+                        <div style="font-size:2rem;margin-bottom:0.5rem;">🕒</div>
+                        <strong>Horario</strong>
+                        <p style="color:var(--text-secondary);margin-top:0.3rem;">Lunes a Viernes: 8am - 8pm | Sábados: 9am - 2pm</p>
+                    </div>
+                </div>`
+            },
+            terminos: {
+                title: '📋 Términos y Condiciones',
+                content: `<div style="color:var(--text-secondary);line-height:1.8;max-height:400px;overflow-y:auto;">
+                    <h4 style="color:var(--text-color);margin-bottom:0.5rem;">1. Uso del Servicio</h4>
+                    <p style="margin-bottom:1rem;">VeloPay es una plataforma de gestión financiera digital. Al registrarte, aceptas estos términos y te comprometes a usar el servicio de manera responsable y legal.</p>
+                    <h4 style="color:var(--text-color);margin-bottom:0.5rem;">2. Cuentas y Seguridad</h4>
+                    <p style="margin-bottom:1rem;">Eres responsable de mantener la confidencialidad de tu contraseña. Notifica inmediatamente cualquier uso no autorizado de tu cuenta.</p>
+                    <h4 style="color:var(--text-color);margin-bottom:0.5rem;">3. Transacciones</h4>
+                    <p style="margin-bottom:1rem;">Todas las transacciones son finales una vez procesadas. Los límites mensuales dependen de tu plan de suscripción (Free: 1,000 / Pro: 10,000 / Ultra: ilimitado).</p>
+                    <h4 style="color:var(--text-color);margin-bottom:0.5rem;">4. Privacidad</h4>
+                    <p style="margin-bottom:1rem;">Tus datos personales se encriptan y almacenan de forma segura. No compartimos tu información con terceros sin tu consentimiento explícito.</p>
+                    <h4 style="color:var(--text-color);margin-bottom:0.5rem;">5. Cancelación</h4>
+                    <p>Puedes cancelar tu cuenta en cualquier momento. Los fondos restantes se transferirán según el método de pago registrado.</p>
+                </div>`
+            }
+        };
+
+        function openFooterModal(key) {
+            const data = footerData[key];
+            if (!data) return;
+            const modal = document.getElementById('footerModal');
+            document.getElementById('footerModalContent').innerHTML = `<h2 style="margin-bottom:1.5rem;">${data.title}</h2>${data.content}`;
+            modal.classList.remove('hidden');
+            modal.classList.add('active');
+        }
+
+        function selectTier(tier) {
+            localStorage.setItem('pending_tier', tier);
+            document.getElementById('registerModal').classList.remove('hidden');
+            document.getElementById('registerModal').classList.add('active');
+        }
+
+        document.getElementById('footerModal').addEventListener('click', function (e) {
+            if (e.target === this) {
+                this.classList.add('hidden');
+                this.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+
+</html>

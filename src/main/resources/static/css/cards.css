@@ -1,0 +1,140 @@
+/* ================================================
+   CARDS — Futuristic Neon Bank Card Design
+   ================================================ */
+
+/* Stacked Cards (Dashboard) */
+.stacked-card {
+    width: 100%;
+    height: 210px;
+    border-radius: var(--radius-xl, 22px);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+    /* Default neon gradient */
+    background: linear-gradient(135deg, #00f0ff, #0060aa);
+}
+
+/* Card Gradient Color Variations — Neon */
+.card-gradient-0 {
+    background: linear-gradient(135deg, #00f0ff, #0066cc);
+}
+
+.card-gradient-1 {
+    background: linear-gradient(135deg, #39ff14, #00aa44);
+}
+
+.card-gradient-2 {
+    background: linear-gradient(135deg, #ff00e5, #aa0099);
+}
+
+.card-gradient-3 {
+    background: linear-gradient(135deg, #ff6600, #ff0046);
+}
+
+.card-gradient-4 {
+    background: linear-gradient(135deg, #8b00ff, #4400cc);
+}
+
+/* Shine Effect — Neon */
+.stacked-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg,
+            rgba(255, 255, 255, 0.1) 0%,
+            transparent 50%,
+            rgba(255, 255, 255, 0.03) 100%);
+    pointer-events: none;
+    border-radius: inherit;
+}
+
+/* Card Elements — Neon */
+.card-chip {
+    width: 48px;
+    height: 34px;
+    background: linear-gradient(135deg, #fbbf24, #d97706);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 10px rgba(255, 191, 36, 0.3);
+}
+
+.card-number {
+    font-family: 'Courier New', monospace;
+    font-size: 1.35rem;
+    letter-spacing: 3px;
+    color: rgba(255, 255, 255, 0.95);
+    font-weight: 600;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+}
+
+.card-holder {
+    font-size: 0.88rem;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.85);
+    letter-spacing: 1.5px;
+    font-weight: 500;
+}
+
+.card-logo {
+    position: absolute;
+    bottom: 24px;
+    right: 24px;
+    font-weight: 700;
+    font-size: 1.3rem;
+    opacity: 0.85;
+    font-style: italic;
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.3);
+}
+
+.card-expiry {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.75);
+    letter-spacing: 1px;
+}
+
+/* ================================================
+   CREDIT CARD (Form/Legacy) — Neon
+   ================================================ */
+.credit-card {
+    width: 100%;
+    max-width: 350px;
+    height: 200px;
+    background: linear-gradient(135deg, #00f0ff, #ff00e5);
+    border-radius: var(--radius-xl, 22px);
+    padding: 20px;
+    color: white;
+    position: relative;
+    box-shadow: 0 0 30px rgba(0, 240, 255, 0.15), 0 8px 32px rgba(0, 0, 0, 0.4);
+    margin-bottom: 1rem;
+    overflow: hidden;
+}
+
+.credit-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.bank-info-card {
+    background: rgba(0, 240, 255, 0.03);
+    padding: 1rem;
+    border-radius: var(--radius-md, 14px);
+    margin-top: 2rem;
+    border: 1px solid rgba(0, 240, 255, 0.1);
+}

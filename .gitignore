@@ -1,0 +1,13 @@
+# Ignorar carpetas de compilación
+target/
+build/
+.gradle/
+.idea/
+
+# Ignorar archivos de configuración sensible
+.env
+*.json
+!pom.xml
+
+# Específicamente para tus errores detectados
+firebase-service-account.json

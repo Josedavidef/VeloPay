@@ -1,0 +1,28 @@
+Estado actual de la Base de Datos (Firebase) y el Backend
+===========================================================
+
+La base de datos (Firebase Realtime Database) que configuramos SÍ está en línea (en la nube de Google Firebase). Sin embargo, para que todo el sistema y tu aplicación funcionen al 100% en internet, hay algunas cosas que debes verificar o hacer:
+
+1. Habilitar la Base de Datos en Firebase Console:
+   - Ve a la consola de Firebase (console.firebase.google.com).
+   - Abre tu proyecto "velopay-99b27".
+   - En el menú izquierdo, ve a "Realtime Database" y haz clic en "Crear base de datos" (si aún no lo has hecho).
+   - Asegúrate de que la URL de tu base de datos coincida con la que pusimos en application.yml: `https://velopay-99b27-default-rtdb.firebaseio.com`
+
+2. Correr el Backend (Localmente por ahora):
+   - Actualmente, tu código backend de Spring Boot interactúa con Firebase en la nube, pero el propio servidor backend lo ejecutas en tu computadora.
+   - Para probar que funcione, debes abrir la terminal en Visual Studio Code y ejecutar:
+     mvn spring-boot:run
+   - Esto iniciará el servidor en http://localhost:8080 y se conectará automáticamente a Firebase.
+
+3. Subir el Backend a la Nube (Hosting / Despliegue):
+   - Si quieres que tu backend esté "en línea" para que cualquiera pueda usar la página desde sus celulares en internet, necesitas subir este código de Spring Boot (VeloPay) a un servidor en la nube.
+   - Servicios gratuitos recomendados para esto: Render, Railway, o AWS EC2.
+   - Tendrías que compilar el código (`mvn clean package`) y desplegar el archivo `.jar`.
+
+4. Conectar el Frontend:
+   - Tu página web (Frontend) seguramente está apuntando a `http://localhost:8080/api/...`.
+   - Cuando subas el backend a internet (ejemplo: `https://velopay-api.render.com`), tendrás que cambiar esa URL en tu código Frontend para que apunte al servidor en la nube.
+
+Resumen:
+La base de datos de Firebase ya existe y vive en la nube, pero tu servidor backend de VeloPay aún vive en tu computadora (localhost). Si solo estás probando y desarrollando, correr `mvn spring-boot:run` es suficiente. Si ya quieres lanzarlo al público, el paso que falta es alojar este código backend en un servicio de la nube.

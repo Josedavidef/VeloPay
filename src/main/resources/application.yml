@@ -1,0 +1,48 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: digital-wallet-backend
+
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID:dummy-client-id}
+            client-secret: ${GOOGLE_CLIENT_SECRET:dummy-client-secret}
+
+  # Mail configuration for Notifications
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${MAIL_USERNAME:default@gmail.com}
+    password: ${MAIL_PASSWORD:secret}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+# Firebase Configuration
+firebase:
+  database-url: ${FIREBASE_DB_URL:https://velopay-99b27-default-rtdb.firebaseio.com}
+  credentials-file: ${FIREBASE_CREDENTIALS:firebase-service-account.json}
+
+# JWT Configuration
+jwt:
+  secret: aVeryLongSecretKeyThatShouldBeStoredInEnvironmentVariablesAndNotHereForProductionUse123!
+  expiration: 86400000 # 24 hours in milliseconds
+
+# PayPal Configuration
+paypal:
+  client-id: Af__5HbaAc0AsxAiOZeTE0UTdMQspsh3VqtXQ9A6oBlBYXz9goVpzAxvLcCGDr4IRmJMGBhStiyNDq5U
+  client-secret: EKqMYxZnVxilDfUay8PSyyEuCr6XtISHnDRVe_YH1qqQ679Jqu9gXLrialEv_emxUc_sQzP9rQQPPQa7
+  base-url: https://api-m.sandbox.paypal.com
+
+# Gemini AI Configuration
+gemini:
+  api-key: ${GEMINI_API_KEY:AIzaSyBoIHxMPw74NJwkD4z23rwCFaEVElOVlYw}
+  model: gemini-2.0-flash
